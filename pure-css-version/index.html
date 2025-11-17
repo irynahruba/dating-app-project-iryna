@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>FATED — Dating App</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background: #f3f4f6;
+            font-family: Inter, ui-sans-serif, system-ui;
+        }
+        .phone {
+            width: 320px;
+            height: 660px;
+            border-radius: 32px;
+            box-shadow: 0 18px 40px rgba(0,0,0,0.12);
+            overflow: hidden;
+            position: relative;
+        }
+        .phone::before {
+            content: "";
+            position: absolute;
+            top: 6px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 28px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 12px;
+        }
+        .heart {
+            width: 70px;
+            height: 70px;
+            background: white;
+            border-radius: 50%;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .heart::before, .heart::after {
+            content: "";
+            width: 26px;
+            height: 40px;
+            background: #ff6b6b;
+            position: absolute;
+            border-radius: 20px 20px 0 0;
+            top: 18px;
+        }
+        .heart::before { left: 14px; transform: rotate(-45deg); }
+        .heart::after { right: 14px; transform: rotate(45deg); }
+
+        .tab-btn-active {
+            background: white;
+            color: #ff4c4c;
+            font-weight: 700;
+        }
+        .tab-btn-inactive {
+            background: rgba(255,255,255,0.2);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+<div class="phone bg-white">
+
+
+    <div id="onboarding" class="h-full w-full overflow-hidden relative">
+        <div id="slides" class="flex transition-transform duration-500 w-[960px] h-full">
+
+
+            <div class="w-[320px] flex flex-col items-center justify-center p-6 text-center">
+                <img src="https://cdn-icons-png.flaticon.com/512/4076/4076503.png" class="w-40 mb-6" />
+                <h2 class="text-xl font-bold text-red-500 mb-2">MEET NEW PEOPLE</h2>
+                <p class="text-gray-600 text-sm mb-10">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer lacinia tellus quis.</p>
+                <div class="flex justify-between w-full px-4 mt-auto mb-6">
+                    <button id="skip1" class="text-gray-400">SKIP</button>
+                    <button id="next1" class="text-red-500 font-bold">NEXT</button>
+                </div>
+            </div>
+
+
+            <div class="w-[320px] flex flex-col items-center justify-center p-6 text-center">
+                <img src="https://cdn-icons-png.flaticon.com/512/8554/8554776.png" class="w-40 mb-6" />
+                <h2 class="text-xl font-bold text-red-500 mb-2">CHAT WITH EASE</h2>
+                <p class="text-gray-600 text-sm mb-10">Maecenas in placerat nibh. Integer tristique consectetur leo, a varius nisi.</p>
+                <div class="flex justify-between w-full px-4 mt-auto mb-6">
+                    <button id="skip2" class="text-gray-400">SKIP</button>
+                    <button id="next2" class="text-red-500 font-bold">NEXT</button>
+                </div>
+            </div>
+
+
+            <div class="w-[320px] flex flex-col items-center justify-center p-6 text-center">
+                <img src="https://cdn-icons-png.flaticon.com/512/8554/8554679.png" class="w-40 mb-6" />
+                <h2 class="text-xl font-bold text-red-500 mb-2">FIND YOUR MATCH</h2>
+                <p class="text-gray-600 text-sm mb-10">Nam vitae commodo nulla. Donec porta eros at neque malesuada.</p>
+                <div class="flex justify-between w-full px-4 mt-auto mb-6">
+                    <button id="skip3" class="text-gray-400">SKIP</button>
+                    <button id="finish" class="text-red-500 font-bold">NEXT</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+    <div id="auth" class="hidden bg-gradient-to-b from-[#ff6b6b] to-[#ff7575] h-full flex flex-col items-center px-6 pt-20">
+        <div class="heart"></div>
+        <div class="text-white font-extrabold mt-4 tracking-widest text-2xl">FATED</div>
+
+        <div id="tabs" class="mt-6 w-full flex items-center justify-center gap-3">
+            <button id="tabLogin" class="tab-btn-active py-2 px-4 rounded-md w-28 text-center">LOGIN</button>
+            <button id="tabRegister" class="tab-btn-inactive py-2 px-4 rounded-md w-28 text-center">REGISTER</button>
+        </div>
+
+        <form id="login" class="w-full mt-6 flex flex-col gap-3">
+            <input class="px-4 h-11 rounded bg-white" placeholder="user name" />
+            <input class="px-4 h-11 rounded bg-white" placeholder="password" type="password" />
+            <button class="w-full mt-4 h-12 rounded bg-white text-red-500 font-bold">LOGIN</button>
+        </form>
+
+        <form id="register" class="w-full mt-6 flex flex-col gap-3 hidden">
+            <input class="px-4 h-11 rounded bg-white" placeholder="user name" />
+            <input class="px-4 h-11 rounded bg-white" placeholder="password" type="password" />
+            <input class="px-4 h-11 rounded bg-white" placeholder="email" type="email" />
+            <button class="w-full mt-4 h-12 rounded bg-white text-red-500 font-bold">REGISTER</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    let slideIndex = 0;
+    const slides = document.getElementById("slides");
+    const onboarding = document.getElementById("onboarding");
+    const auth = document.getElementById("auth");
+
+    const moveSlide = () => {
+        slides.style.transform = `translateX(-${slideIndex * 320}px)`;
+    };
+
+    next1.onclick = () => { slideIndex = 1; moveSlide(); };
+    next2.onclick = () => { slideIndex = 2; moveSlide(); };
+    skip1.onclick = skip2.onclick = skip3.onclick = () => {
+        onboarding.classList.add("hidden");
+        auth.classList.remove("hidden");
+    };
+    finish.onclick = () => {
+        onboarding.classList.add("hidden");
+        auth.classList.remove("hidden");
+    };
+
+
+    const tabLogin = document.getElementById("tabLogin");
+    const tabRegister = document.getElementById("tabRegister");
+    const login = document.getElementById("login");
+    const register = document.getElementById("register");
+
+    tabLogin.onclick = () => {
+        tabLogin.classList.add("tab-btn-active");
+        tabRegister.classList.remove("tab-btn-active");
+        tabLogin.classList.remove("tab-btn-inactive");
+        tabRegister.classList.add("tab-btn-inactive");
+        login.classList.remove("hidden");
+        register.classList.add("hidden");
+    };
+
+    tabRegister.onclick = () => {
+        tabRegister.classList.add("tab-btn-active");
+        tabLogin.classList.remove("tab-btn-active");
+        tabRegister.classList.remove("tab-btn-inactive");
+        tabLogin.classList.add("tab-btn-inactive");
+        register.classList.remove("hidden");
+        login.classList.add("hidden");
+    };
+</script>
+</body>
+</html>
+
+
